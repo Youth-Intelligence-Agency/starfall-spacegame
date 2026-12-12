@@ -417,12 +417,15 @@ function startSector() {
 function completeSector() {
   playerShots.length = 0;
   enemyShots.length = 0;
+  const livesBefore = lives;
+  lives = Math.min(3, lives + 3);
   level += 1;
   saveProgress();
   state = 'between';
   syncPauseButton();
   updateHud();
-  showScreen(`SEKTOR ${String(level).padStart(2, '0')} // EINFLUG`, 'Weiter ins Gefecht', 'Neue Feindformation im Anflug. Bereitmachen zum Start.', 'Weiterfliegen', startSector);
+  const lifeText = lives > livesBefore ? `+${lives - livesBefore} Leben` : 'Leben bleiben voll';
+  showScreen(`SEKTOR ${String(level).padStart(2, '0')} // EINFLUG`, 'Weiter ins Gefecht', `Neue Feindformation im Anflug. ${lifeText}. Bereitmachen zum Start.`, 'Weiterfliegen', startSector);
 }
 
 function endMission() {
