@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pacman</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="game-layout">
+      <nav class="game-nav">
+        <a href="space-shooter.html">Weltraumkampf: Starfall</a>
+      </nav>
+      <header class="hud">
+        <div class="panel">
+          <span>Score</span>
+          <strong id="score">0</strong>
+        </div>
+        <div class="panel">
+          <span>Lives</span>
+          <strong id="lives">3</strong>
+        </div>
+        <div class="panel status-panel">
+          <span>Status</span>
+          <strong id="status">Ready</strong>
+        </div>
+      </header>
+
+      <section class="arena">
+        <canvas id="game" width="476" height="476"></canvas>
+
+        <div id="overlay" class="overlay visible">
+          <h1>Pacman</h1>
+          <p>Mit den Pfeiltasten oder WASD bewegen. Punkte sammeln, Power-Pellets nehmen und Geister vermeiden.</p>
+          <button id="start-btn" type="button">Start</button>
+        </div>
+      </section>
+    </main>
+
+    <script src="game.js"></script>
+  </body>
+</html>
+                                                             

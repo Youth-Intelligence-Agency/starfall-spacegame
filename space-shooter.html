@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#071014" />
+    <title>Starfall: Weltraumkampf</title>
+    <link rel="stylesheet" href="space-shooter.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <header class="topbar">
+        <a class="brand" href="index.html" aria-label="Zurück zu Pac-Man">
+          <span class="brand-mark" aria-hidden="true">SF</span>
+          <span class="brand-name">STARFALL <small>SPACE DEFENSE</small></span>
+        </a>
+
+        <section class="readouts" aria-label="Spielstand">
+          <div class="readout"><span>Sektor</span><strong id="level-readout">01 / ∞</strong></div>
+          <div class="readout"><span>Punkte</span><strong id="score-readout">000000</strong></div>
+          <div class="readout"><span>Bestwert</span><strong id="best-readout">000000</strong></div>
+          <div class="readout"><span>Hüllen</span><strong id="lives-readout">03</strong></div>
+          <div class="readout"><span>Credits</span><strong id="credits-readout">000000</strong></div>
+        </section>
+
+        <div class="top-actions">
+          <a class="back-link" href="index.html">Pac-Man</a>
+          <button id="pause-button" class="pause-button" type="button" disabled>Pause</button>
+        </div>
+      </header>
+
+      <section class="stage" aria-label="Weltraumkampf">
+        <canvas id="game" aria-label="Steuere den Kampfjet und schieße auf die Raumschiffe"></canvas>
+        <div id="overlay" class="overlay visible">
+          <div class="screen-copy">
+            <p id="screen-kicker" class="screen-kicker">AUFTRAG // 01</p>
+            <h1 id="screen-title">Starfall</h1>
+            <p id="screen-text" class="screen-text">Die feindliche Flotte nimmt kein Ende. Räume immer neue Sektoren, während Gegner und Feuerdruck stärker werden.</p>
+            <button id="action-button" class="action-button" type="button">Mission starten</button>
+          </div>
+        </div>
+        <div class="stage-marker" aria-hidden="true"><span></span> LIVE SECTOR FEED</div>
+      </section>
+
+      <footer class="controls">
+        <div class="control-group"><span class="keycap">WASD</span><span class="keycap">↑ ↓ ← →</span><span>Fliegen</span></div>
+        <div class="control-group"><span class="keycap">LEERTASTE</span><span>Feuern</span></div>
+        <div class="control-group"><span class="keycap">P</span><span>Pause</span></div>
+        <button id="market-button" class="market-button" type="button">Hangar</button>
+        <p class="touch-hint">Touch: ziehen zum Steuern, halten zum Feuern</p>
+      </footer>
+
+      <div id="market-screen" class="market-screen" aria-hidden="true">
+        <section class="market-dialog" role="dialog" aria-modal="true" aria-labelledby="market-title">
+          <header class="market-header">
+            <div>
+              <p class="market-kicker">STARFALL // HANGAR</p>
+              <h2 id="market-title">Jet-Markt</h2>
+            </div>
+            <div class="market-balance"><span>Deine Credits</span><strong id="market-credits">000000</strong></div>
+            <button id="market-close" class="market-close" type="button" aria-label="Hangar schließen" title="Hangar schließen">×</button>
+          </header>
+          <p id="market-message" class="market-message" aria-live="polite">Credits erhältst du für abgeschossene Schiffe.</p>
+          <div id="jet-list" class="jet-list">
+            <article class="jet-card" data-jet-card="scout">
+              <div class="jet-art jet-art-scout" aria-hidden="true"><span></span></div>
+              <button class="jet-action jet-action-top" type="button" data-jet-action="scout">Ausgerüstet</button>
+              <div class="jet-info">
+                <p class="jet-class">JET 01 // STARTER</p>
+                <div class="jet-brand-row"><span>Marke</span><strong>STARFALL</strong></div>
+                <div class="jet-title-row"><h3>Starfall Scout</h3><span class="jet-price">Gratis</span></div>
+                <p class="jet-description">Ausgewogener leichter Abfangjäger.</p>
+                <div class="jet-specialties"><span>Spezialität</span><strong>Ausgewogen</strong></div>
+                <div class="jet-tech"><span><small>PS</small><strong>680 PS</strong></span><span><small>MAX</small><strong>1.840 km/h</strong></span><span><small>Panzerung</small><strong>3</strong></span></div>
+                <div class="jet-stats"><span>Tempo <strong>440</strong></span><span>Feuerrate <strong>5/s</strong></span></div>
+              </div>
+            </article>
+            <article class="jet-card" data-jet-card="audi">
+              <div class="jet-art jet-art-audi" aria-hidden="true"><span></span></div>
+              <button class="jet-action jet-action-buy jet-action-top" type="button" data-jet-action="audi"><span>Kaufen</span><small>600 CR</small></button>
+              <div class="jet-info">
+                <p class="jet-class">JET 02 // SPORT</p>
+                <div class="jet-brand-row"><span>Marke</span><strong>AUDI</strong></div>
+                <div class="jet-title-row"><h3>Audi Vortex</h3><span class="jet-price">600 CR</span></div>
+                <p class="jet-description">Wendiger Antrieb mit schnellerem Feuer.</p>
+                <div class="jet-specialties"><span>Spezialität</span><strong>Hohe Wendigkeit</strong></div>
+                <div class="jet-tech"><span><small>PS</small><strong>820 PS</strong></span><span><small>MAX</small><strong>2.150 km/h</strong></span><span><small>Panzerung</small><strong>4</strong></span></div>
+                <div class="jet-stats"><span>Tempo <strong>500</strong></span><span>Feuerrate <strong>6/s</strong></span></div>
+              </div>
+            </article>
+            <article class="jet-card" data-jet-card="mercedes">
+              <div class="jet-art jet-art-mercedes" aria-hidden="true"><span></span></div>
+              <button class="jet-action jet-action-buy jet-action-top" type="button" data-jet-action="mercedes"><span>Kaufen</span><small>1.200 CR</small></button>
+              <div class="jet-info">
+                <p class="jet-class">JET 04 // LUXUS</p>
+                <div class="jet-brand-row"><span>Marke</span><strong>MERCEDES</strong></div>
+                <div class="jet-title-row"><h3>Mercedes Aether</h3><span class="jet-price">1.200 CR</span></div>
+                <p class="jet-description">Edler Allround-Jet mit stabilem Feuer.</p>
+                <div class="jet-specialties"><span>Spezialität</span><strong>Stabile Kontrolle</strong></div>
+                <div class="jet-tech"><span><small>PS</small><strong>1.050 PS</strong></span><span><small>MAX</small><strong>2.350 km/h</strong></span><span><small>Panzerung</small><strong>5</strong></span></div>
+                <div class="jet-stats"><span>Tempo <strong>520</strong></span><span>Feuerrate <strong>6/s</strong></span></div>
+              </div>
+            </article>
+            <article class="jet-card" data-jet-card="bugatti">
+              <div class="jet-art jet-art-bugatti" aria-hidden="true"><span></span></div>
+              <button class="jet-action jet-action-buy jet-action-top" type="button" data-jet-action="bugatti"><span>Kaufen</span><small>3.500 CR</small></button>
+              <div class="jet-info">
+                <p class="jet-class">JET 03 // HYPER</p>
+                <div class="jet-brand-row"><span>Marke</span><strong>BUGATTI</strong></div>
+                <div class="jet-title-row"><h3>Bugatti Hyperion</h3><span class="jet-price">3.500 CR</span></div>
+                <p class="jet-description">Hochgeschwindigkeitsjäger mit maximaler Feuerrate.</p>
+                <div class="jet-specialties"><span>Spezialität</span><strong>Maximaltempo</strong></div>
+                <div class="jet-tech"><span><small>PS</small><strong>1.480 PS</strong></span><span><small>MAX</small><strong>2.620 km/h</strong></span><span><small>Panzerung</small><strong>6</strong></span></div>
+                <div class="jet-stats"><span>Tempo <strong>560</strong></span><span>Feuerrate <strong>7/s</strong></span></div>
+              </div>
+            </article>
+            <article class="jet-card" data-jet-card="lamborghini">
+              <div class="jet-art jet-art-lamborghini" aria-hidden="true"><span></span></div>
+              <button class="jet-action jet-action-buy jet-action-top" type="button" data-jet-action="lamborghini"><span>Kaufen</span><small>6.500 CR</small></button>
+              <div class="jet-info">
+                <p class="jet-class">JET 05 // HYPER</p>
+                <div class="jet-brand-row"><span>Marke</span><strong>LAMBORGHINI</strong></div>
+                <div class="jet-title-row"><h3>Lamborghini Veloce</h3><span class="jet-price">6.500 CR</span></div>
+                <p class="jet-description">Extreme Geschwindigkeit mit Doppelfeuer.</p>
+                <div class="jet-specialties"><span>Spezialität</span><strong>Spitzenleistung</strong></div>
+                <div class="jet-tech"><span><small>PS</small><strong>2.050 PS</strong></span><span><small>MAX</small><strong>3.100 km/h</strong></span><span><small>Panzerung</small><strong>7</strong></span></div>
+                <div class="jet-stats"><span>Tempo <strong>620</strong></span><span>Feuerrate <strong>9/s</strong></span></div>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+    </main>
+    <script src="space-shooter.js"></script>
+  </body>
+</html>
