@@ -278,7 +278,7 @@ body {
 
 .jet-list {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(190px, 1fr));
   gap: 12px;
   overflow: auto;
   padding: 10px 28px 28px;
@@ -338,6 +338,46 @@ body {
   clip-path: polygon(50% 0, 58% 28%, 100% 52%, 79% 70%, 59% 63%, 55% 100%, 45% 100%, 41% 63%, 21% 70%, 0 52%, 42% 28%);
   background: linear-gradient(155deg, #f9ffff 0%, #cadde1 48%, #40545b 100%);
   filter: drop-shadow(0 0 13px rgba(202, 221, 225, .65));
+}
+
+.jet-art-gclass span {
+  width: 100px;
+  height: 66px;
+  clip-path: polygon(44% 0, 56% 0, 62% 28%, 100% 52%, 82% 70%, 60% 62%, 56% 100%, 44% 100%, 40% 62%, 18% 70%, 0 52%, 38% 28%);
+  background: linear-gradient(155deg, #f1f5ed 0%, #aab8a3 48%, #414e3e 100%);
+  filter: drop-shadow(0 0 13px rgba(170, 182, 164, .65));
+}
+
+.jet-art-mclaren span {
+  width: 104px;
+  height: 68px;
+  clip-path: polygon(50% 0, 62% 26%, 100% 55%, 80% 72%, 59% 61%, 55% 100%, 45% 100%, 41% 61%, 20% 72%, 0 55%, 38% 26%);
+  background: linear-gradient(155deg, #fff0cf 0%, #ff8a24 48%, #9f3a09 100%);
+  filter: drop-shadow(0 0 13px rgba(255, 122, 24, .72));
+}
+
+.jet-art-porsche span {
+  width: 104px;
+  height: 66px;
+  clip-path: polygon(50% 0, 60% 28%, 100% 54%, 80% 70%, 60% 61%, 55% 100%, 45% 100%, 40% 61%, 20% 70%, 0 54%, 40% 28%);
+  background: linear-gradient(155deg, #f0fffb 0%, #88c6bb 48%, #345b56 100%);
+  filter: drop-shadow(0 0 13px rgba(155, 208, 200, .72));
+}
+
+.jet-art-ferrari span {
+  width: 104px;
+  height: 68px;
+  clip-path: polygon(50% 0, 61% 26%, 100% 58%, 82% 72%, 60% 62%, 55% 100%, 45% 100%, 40% 62%, 18% 72%, 0 58%, 39% 26%);
+  background: linear-gradient(155deg, #fff0f2 0%, #ff3f5b 48%, #8d1024 100%);
+  filter: drop-shadow(0 0 13px rgba(255, 54, 84, .72));
+}
+
+.jet-art-royal span {
+  width: 108px;
+  height: 70px;
+  clip-path: polygon(50% 0, 62% 26%, 100% 56%, 82% 72%, 61% 61%, 56% 100%, 44% 100%, 39% 61%, 18% 72%, 0 56%, 38% 26%);
+  background: linear-gradient(155deg, #f7f1ff 0%, #b79af3 48%, #4d327a 100%);
+  filter: drop-shadow(0 0 13px rgba(185, 156, 255, .78));
 }
 
 .jet-art-lamborghini span {
